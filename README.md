@@ -27,28 +27,44 @@ An N-Gram character-level language model capable of learning text patterns and g
 ## Repository Structure
 ```
 .
-├── dataset/         # Datasets (.npy face arrays, sample texts)
+├── dataset/         # Datasets (.npy face arrays, sample text)
 ├── src/
 │   └── model.py     # Core implementations for PCA and N-Grams
-└── tests/           # Unit tests
+├── tests/           # Runnable demo / smoke-test scripts
+└── requirements.txt
 ```
+
+> Note: the large `.npy` face datasets are git-ignored. Place `celeba_60x50.npy`
+> and `celeba_218x178x3.npy` in `dataset/` before running the PCA scripts.
 
 ## Getting Started
 
 ### Prerequisites
 
 - Python 3.8+
-- NumPy
-- SciPy
-- Matplotlib
+- NumPy, SciPy, Matplotlib (Matplotlib is only needed for the PCA visualization)
 
 ### Installation
 
-Clone the repository and run the scripts:
-
 ```bash
 git clone <your-repository-url>
-cd Face Reconstruction & Text Generator
+cd "Face Reconstruction & Text Generator"
+pip install -r requirements.txt
+```
+
+### Running
+
+Run any of the scripts from the repository root:
+
+```bash
+# PCA: reconstruct a face and display original vs. reconstruction
+python tests/test_pca.py
+
+# N-gram: train on the sample text and generate from a seed
+python tests/test_sample_ngram.py
+
+# N-gram: full end-to-end checks on Shakespeare text
+python tests/test_ngram.py
 ```
 
 ## License

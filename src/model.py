@@ -1,6 +1,5 @@
 from scipy.linalg import eigh
 import numpy as np
-import matplotlib.pyplot as plt
 import math
 import random
 
@@ -104,6 +103,7 @@ def display_image(im_orig_fullres, im_orig, im_reconstructed):
     Returns:
         tuple: (fig, ax1, ax2, ax3) matplotlib figure and axes objects
     """
+    import matplotlib.pyplot as plt
 
     if im_orig_fullres.ndim == 1 and im_orig_fullres.size == 218 * 178 * 3:
         im_orig_fullres = im_orig_fullres.reshape(218, 178, 3)
@@ -140,9 +140,9 @@ def display_image(im_orig_fullres, im_orig, im_reconstructed):
 class NGramCharLM:
     """
     N-gram Character Language Model
-    
-    This class implements an n-gram character-level language model.
-    Students should implement the missing methods.
+
+    A character-level n-gram language model that learns next-character
+    distributions from training text and can score and generate text.
     """
     
     def __init__(self, n=5):

@@ -1,24 +1,27 @@
 #!/usr/bin/env python3
 """
-Test file: Validate student implementations of NGramCharLM class in hw3.py
+Smoke test for the NGramCharLM class.
 
-This script trains an N-gram language model on Shakespeare text and tests various functionalities.
-Students can run this script to verify their implementation is correct.
+Trains a character-level n-gram language model on Shakespeare text (downloaded,
+with a local fallback) and exercises training, probability scoring, the
+next-character distribution, text generation, and a few edge cases.
 
 Usage:
-    python test_ngram.py
+    python tests/test_ngram.py
 """
 
-import urllib.request
-import sys
 import os
+import sys
+import urllib.request
 
-# Import student implementation
+# Make the library in ../src importable.
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "src"))
+
 try:
-    from hw3 import NGramCharLM
+    from model import NGramCharLM
 except ImportError:
-    print("Error: Cannot import NGramCharLM class from hw3.py")
-    print("Please ensure hw3.py is in the same directory and NGramCharLM class is properly implemented")
+    print("Error: Cannot import NGramCharLM from src/model.py")
     sys.exit(1)
 
 
@@ -39,13 +42,13 @@ def download_shakespeare_text():
 
 
 def test_ngram_implementation():
-    """Test NGramCharLM class implementation"""
+    """Exercise the NGramCharLM class end to end."""
 
     # Download training text
     text = download_shakespeare_text()
 
     print("\n" + "=" * 60)
-    print("Starting NGramCharLM implementation tests")
+    print("Starting NGramCharLM checks")
     print("=" * 60)
 
     # Test 1: Model initialization and training
@@ -138,7 +141,7 @@ def test_ngram_implementation():
         return False
 
     print("\n" + "=" * 60)
-    print("🎉 All tests passed! Your NGramCharLM implementation looks correct.")
+    print("🎉 All checks passed.")
     print("=" * 60)
 
     return True
@@ -194,15 +197,15 @@ def run_interactive_demo():
 
 
 if __name__ == "__main__":
-    print("NGramCharLM Implementation Test Script")
+    print("NGramCharLM Test Script")
     print("=" * 40)
-    
-    # Run tests
+
+    # Run checks
     success = test_ngram_implementation()
-    
+
     if success:
-        # If tests pass, offer interactive demo option
+        # If checks pass, offer the interactive demo
         run_interactive_demo()
     else:
-        print("\nPlease fix the above errors and rerun the test.")
+        print("\nSome checks failed; see the output above.")
         sys.exit(1)

@@ -1,7 +1,15 @@
-from hw3 import NGramCharLM
+import os
+import sys
+
+# Make the library in ../src importable and locate the dataset directory.
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "src"))
+DATASET = os.path.join(ROOT, "dataset")
+
+from model import NGramCharLM
 
 # Load the sample text file
-with open("sample_text.txt", "r") as f:
+with open(os.path.join(DATASET, "sample_text.txt"), "r") as f:
     text = f.read()
 
 # Create and train a 4-gram model
